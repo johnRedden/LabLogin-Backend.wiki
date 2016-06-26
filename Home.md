@@ -1,13 +1,48 @@
 This is a work page to write down some ideas for this project.
 
-## Clients
+# Input/Output
+
+*Input:* All commands(urls) are under method POST. Each command will have it's own parameters and has descriptions below to describe such.
+
+Common inputs to be expected on most commands are Domain, User-Domain, and UUID. Domain is your client id, User-Domain is the id where your users are registered, and UUID is a specific user key.
+
+*Output:* All output is very simply with this structure:
+```json
+{
+"Status": "",
+"Reason": "",
+"Code": 0,
+"Results": {},
+}
+```
+
+Status may be Success or Failure. Reason will describe the above if there is a description available. Code is an integer value that may be checked for quick reference as failures of a specific kind share a value and success is always zero. Finally, Results may contain additional information that comes from the command just ran; this is not a guarantee and in such cases Results are nil.
+
+# Clients
 
 A client is simply a strinnged id. For general use, grab the generated id. This will ensure a unique and non-guessable key into all of your records. This is, for this project, a Domain key.
 
-## Users
+## Get a new client id
+To get a new id simply call the command(url): `/get new client`
+If this command returns success, check results for a string that will serve as your Domain.
+
+# Users
 
 Users will have stored login information, this is keyed in another table separate from all other tables. You will also need a users-domain key for this. 
 
-## Records
+## Get a new User-Domain
+
+Simply call the command `/create table user`, this command is always success and will return in Results a User-Domain key.
+
+## Register a new User
+
+The command `/insert into user` will handle all registration needs. This command expects a `User-Domain, First, Last, and UUID`. If any parameters are missing an error will raise for those parameters. If user already exists, a failure will return. Internal services, should they fail, may also throw errors. Otherwise success means that the user described by parameters are now in said User-Domain and may now log in.
+
+## Delete a User
+
+You may call the command `/drop from user` to delete a user. This command expects parameters `User-Domain and UUID`. Same errors as before. On success, that user no longer exists in this user domain and therefore cannot log in or out again.
+
+# Records
 
 Given a User-Domain and a Domain key, we can log in users whom have registered on User-Domain. 
+
