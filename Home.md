@@ -46,3 +46,21 @@ You may call the command `/drop from user` to delete a user. This command expect
 
 Given a User-Domain and a Domain key, we can log in users whom have registered on User-Domain. 
 
+## Check login status of user
+
+The command `/select state from record` will return in Results if a user is logged in or not. Expected parameters are `Domain, User-Domain, UUID`. Returned in success are the strings 
+```
+User Logged In
+User Not Logged In
+```
+
+Errors may be thrown for missing parameters or invalid users.
+
+## Toggle login of user
+
+To log users in or out you may use the command `/toggle state from record`. Same parameters as checking on state. Errors if parameters are missing or user does not exist. Internal services may throw an error as well. On success, will return identifying strings 
+```
+User is Logged In
+User is Logged Out
+```
+
