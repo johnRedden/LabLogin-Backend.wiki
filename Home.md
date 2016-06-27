@@ -64,3 +64,14 @@ User is Logged In
 User is Logged Out
 ```
 
+## Get Record of logins
+
+To return all records stored by your Domain, simply call the command `/select all from record`. This expects parameter `Domain`. Results are ordered by earliest time then UUID on ties. Results are a json struct list of UUID, Time in, Time out. Failure on missing parameter or if internal services throw an error.
+
+## Get Current users, eg: Users not logged out.
+
+To return any records that have not logged out, call the command `/select current from record`. Same parameters, results, and errors as before; just filtered for not logged out users.
+
+## Empty your records.
+
+To delete all stored records call the command `/drop table record`. Expects `Domain` parameter. Failure on internal services error, success if table is dropped.
