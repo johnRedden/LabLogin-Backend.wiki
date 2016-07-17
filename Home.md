@@ -1,5 +1,3 @@
-This is a work page to write down some ideas for this project.
-
 # Input/Output
 
 *Input:* All commands(urls) are under method POST. Each command will have it's own parameters and has descriptions below to describe such.
